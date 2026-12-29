@@ -10,7 +10,7 @@
     instagram: 'https://instagram.com/capsula__home',
     telegram: '',            // публичная ссылка на Telegram (пусто = не показывать)
     offerUrl: 'https://docs.google.com/document/d/1QediBsDyut3XKe9_FaLaChppVMVrT7bP20OKfGOfDVQ/mobilebasic',            // ссылка на публичный договор оферты (пусто = не показывать)
-    endpoint: '',            // адрес отправки заявок. Для боевого сайта: '/api/book'. Пусто = демо-режим
+    endpoint: '/api/book',   // куда отправлять заявки (через Go Live на компьютере работает демо-режим)
     payment: {               // реквизиты для задатка (показываются только на странице «Спасибо»)
       card: '',
       holder: '',
@@ -383,7 +383,7 @@
         f.classList.remove('is-busy'); if (label) label.textContent = old;
         if (fe) fe.hidden = false;
       }
-      if (!CONFIG.endpoint) { setTimeout(done, 700); return; }   // демо-режим
+      if (!CONFIG.endpoint || /^(localhost|127\.0\.0\.1|\[::1\]|)$/.test(location.hostname)) { setTimeout(done, 700); return; }   // демо-режим
       fetch(CONFIG.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(data) })
         .then(function (r) { return r.json().catch(function () { return {}; }).then(function (j) { if (r.ok && j.ok !== false) done(); else fail(); }); })
         .catch(fail);
