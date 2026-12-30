@@ -68,21 +68,6 @@
   else window.addEventListener('load', function () { setTimeout(start, 60); });
   setTimeout(start, 1800); // страховка
 
-  /* ---------- плавный переход между страницами ---------- */
-  safe(function () {
-    if (reduce) return;
-    d.addEventListener('click', function (e) {
-      var a = e.target.closest && e.target.closest('a[href]');
-      if (!a || e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.button) return;
-      var h = a.getAttribute('href');
-      if (!h || h.charAt(0) === '#' || a.target === '_blank' || /^(mailto:|tel:|https?:|\/\/)/i.test(h)) return;
-      e.preventDefault();
-      body.classList.add('is-leaving');
-      setTimeout(function () { location.href = h; }, 380);
-    });
-    window.addEventListener('pageshow', function (e) { if (e.persisted) body.classList.remove('is-leaving'); });
-  });
-
   /* ---------- появление блоков, счётчики ---------- */
   safe(function () {
     var items = $$('.rv, .dia__fig, .route, .tline');
@@ -142,78 +127,6 @@
     b.addEventListener('click', function () { set(b.getAttribute('aria-expanded') !== 'true'); });
     d.addEventListener('keydown', function (e) { if (e.key === 'Escape') set(false); });
     window.addEventListener('resize', function () { if (window.innerWidth > 960) set(false); });
-  });
-
-  /* ---------- бегущая строка ---------- */
-  safe(function () {
-    var t = $('.marq__t'); if (!t) return;
-    t.innerHTML += t.innerHTML;
-  });
-
-  /* ---------- гирлянда над главным экраном ---------- */
-  safe(function () {
-    var box = $('.lights'); if (!box) return;
-    function build() {
-      var w = box.clientWidth, h = box.clientHeight; if (!w) return;
-      var svg = d.createElementNS(NS, 'svg');
-      svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h); svg.setAttribute('preserveAspectRatio', 'none');
-      var sag = Math.min(46, h * .45), segs = Math.max(3, Math.round(w / 420)), sw = w / segs, g = d.createElementNS(NS, 'g'), idx = 0;
-      var wire = d.createElementNS(NS, 'path'), dd = 'M0 6';
-      for (var s = 0; s < segs; s++) dd += ' Q' + (s * sw + sw / 2) + ' ' + (6 + sag * 2) + ' ' + ((s + 1) * sw) + ' 6';
-      wire.setAttribute('d', dd); wire.setAttribute('class', 'wire'); svg.appendChild(wire);
-      var per = Math.max(6, Math.round(sw / 52));
-      for (var s2 = 0; s2 < segs; s2++) for (var i = 1; i < per; i++) {
-        var t = i / per, x = s2 * sw + t * sw, y = 6 + 4 * sag * t * (1 - t);
-        var c = d.createElementNS(NS, 'circle');
-        c.setAttribute('cx', x.toFixed(1)); c.setAttribute('cy', (y + 4).toFixed(1)); c.setAttribute('r', '3');
-        c.style.setProperty('--i', idx++); g.appendChild(c);
-      }
-      svg.appendChild(g); box.innerHTML = ''; box.appendChild(svg);
-    }
-    build();
-    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(build, 200); });
-  });
-
-  /* ---------- лампа: выключить огни ---------- */
-  safe(function () {
-    var l = $('.lamp'); if (!l) return;
-    l.addEventListener('click', function () {
-      var on = l.getAttribute('aria-pressed') === 'true';
-      l.setAttribute('aria-pressed', on ? 'false' : 'true');
-      body.classList.toggle('lamps-off', on);
-    });
-  });
-
-  /* ---------- курсор, магнитные кнопки, наклон карточек, параллакс ---------- */
-  safe(function () {
-    if (!fine || reduce) return;
-    var cur = $('.cursor'), x = 0, y = 0, cx = 0, cy = 0, run = false;
-    function loop() { cx += (x - cx) * .22; cy += (y - cy) * .22; if (cur) cur.style.transform = 'translate(' + cx + 'px,' + cy + 'px)'; requestAnimationFrame(loop); }
-    window.addEventListener('mousemove', function (e) {
-      x = e.clientX; y = e.clientY;
-      if (cur) cur.classList.add('is-on');
-      if (!run) { run = true; cx = x; cy = y; loop(); }
-      var mx = (e.clientX / window.innerWidth - .5) * 2, my = (e.clientY / window.innerHeight - .5) * 2;
-      root.style.setProperty('--mx', mx.toFixed(3)); root.style.setProperty('--my', my.toFixed(3));
-    }, { passive: true });
-    d.addEventListener('mouseleave', function () { if (cur) cur.classList.remove('is-on'); });
-    d.addEventListener('mouseover', function (e) {
-      if (cur) cur.classList.toggle('is-hot', !!(e.target.closest && e.target.closest('a, button, .spot, .g, label')));
-    });
-    $$('[data-magnet]').forEach(function (b) {
-      b.addEventListener('mousemove', function (e) {
-        var r = b.getBoundingClientRect();
-        b.style.translate = ((e.clientX - r.left - r.width / 2) * .18) + 'px ' + ((e.clientY - r.top - r.height / 2) * .3) + 'px';
-      });
-      b.addEventListener('mouseleave', function () { b.style.translate = ''; });
-    });
-    $$('[data-tilt]').forEach(function (c) {
-      c.addEventListener('mousemove', function (e) {
-        var r = c.getBoundingClientRect(), px = (e.clientX - r.left) / r.width - .5, py = (e.clientY - r.top) / r.height - .5;
-        c.style.setProperty('--ry', (px * 8).toFixed(2) + 'deg'); c.style.setProperty('--rx', (-py * 8).toFixed(2) + 'deg');
-      });
-      c.addEventListener('mouseleave', function () { c.style.setProperty('--rx', '0deg'); c.style.setProperty('--ry', '0deg'); });
-    });
   });
 
   /* ---------- схема дома ---------- */
@@ -429,57 +342,10 @@
     var first = $('.th__steps li'); if (first) first.classList.add('is-done');
   });
 
-  /* ---------- фоновая сцена: снег и светлячки ---------- */
+  /* ---------- стрелка «наверх» ---------- */
   safe(function () {
-    var cv = $('#scene'); if (!cv || !cv.getContext) return;
-    var ctx = cv.getContext('2d'), W = 0, H = 0, dpr = 1, parts = [], raf = 0, last = 0, slow = 0, quality = 1;
-    function sprite(color, size) {
-      var c = d.createElement('canvas'); c.width = c.height = size;
-      var g = c.getContext('2d'), gr = g.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
-      gr.addColorStop(0, color); gr.addColorStop(1, 'rgba(0,0,0,0)');
-      g.fillStyle = gr; g.fillRect(0, 0, size, size); return c;
-    }
-    var snowS = sprite('rgba(235,242,250,1)', 24), flyS = sprite('rgba(255,196,110,1)', 48);
-    function size() {
-      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      W = window.innerWidth; H = window.innerHeight;
-      cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var n = Math.round(Math.min(55, W / 24) * quality), nf = Math.round(Math.min(14, W / 90) * quality);
-      parts = [];
-      for (var i = 0; i < n; i++) parts.push({ t: 0, x: Math.random() * W, y: Math.random() * H, r: .7 + Math.random() * 2.2, v: 14 + Math.random() * 34, s: Math.random() * 6.28, a: .25 + Math.random() * .6 });
-      for (var j = 0; j < nf; j++) parts.push({ t: 1, x: Math.random() * W, y: H * .45 + Math.random() * H * .55, r: 2 + Math.random() * 3, s: Math.random() * 6.28, a: .4 + Math.random() * .6, vx: (Math.random() - .5) * 8, vy: (Math.random() - .5) * 6 });
-    }
-    function draw(t, dt) {
-      ctx.clearRect(0, 0, W, H);
-      var warm = body.classList.contains('lamps-off') ? .2 : 1;
-      for (var i = 0; i < parts.length; i++) {
-        var p = parts[i];
-        if (p.t === 0) {
-          p.y += p.v * dt; p.x += Math.sin(t / 1600 + p.s) * 10 * dt;
-          if (p.y > H + 6) { p.y = -6; p.x = Math.random() * W; }
-          ctx.globalAlpha = p.a * .85; var s = p.r * 4; ctx.drawImage(snowS, p.x - s / 2, p.y - s / 2, s, s);
-        } else {
-          p.x += (p.vx + Math.sin(t / 1100 + p.s) * 10) * dt; p.y += (p.vy + Math.cos(t / 1300 + p.s) * 8) * dt;
-          if (p.x < -20) p.x = W + 20; if (p.x > W + 20) p.x = -20; if (p.y < H * .3) p.y = H; if (p.y > H + 20) p.y = H * .4;
-          ctx.globalAlpha = (.25 + .75 * Math.abs(Math.sin(t / 900 + p.s))) * p.a * warm; var f = p.r * 7; ctx.drawImage(flyS, p.x - f / 2, p.y - f / 2, f, f);
-        }
-      }
-      ctx.globalAlpha = 1;
-    }
-    size();
-    if (reduce) { draw(0, 0); window.addEventListener('resize', function () { size(); draw(0, 0); }); return; }
-    function frame(now) {
-      raf = requestAnimationFrame(frame);
-      var dt = Math.min(.05, (now - last) / 1000 || .016); last = now;
-      if (dt > .034) slow++; else slow = Math.max(0, slow - 1);
-      if (slow > 90 && quality > .4) { quality *= .6; slow = 0; size(); }
-      draw(now, dt);
-    }
-    function go() { if (!raf) { last = performance.now(); raf = requestAnimationFrame(frame); } }
-    function stop() { cancelAnimationFrame(raf); raf = 0; }
-    d.addEventListener('visibilitychange', function () { d.hidden ? stop() : go(); });
-    var rt; window.addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(size, 200); });
-    go();
+    var u = $('.up button'); if (!u) return;
+    u.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); });
   });
 
   root.classList.add('js-ready');
