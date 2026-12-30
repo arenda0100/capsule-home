@@ -7,10 +7,10 @@
 <meta name="description" content="Фотографии домика Capsula home: снаружи, внутри, территория и вечерние огни.">
 <!-- ВАЖНО: перед запуском сайта удалите следующую строку на ВСЕХ страницах (она скрывает сайт от поисковиков, пока он в разработке) -->
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#080b0c">
+<meta name="theme-color" content="#bcc1a0">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;600&family=Oswald:wght@400;500&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@300;400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500;1,600&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="stylesheet" href="style.css">
 </head>
@@ -42,13 +42,13 @@
     <svg class="brand__tri i"><use href="#i-tri"/></svg>
     <span class="brand__w">CAPSULA<em>home</em></span>
   </a>
-  <nav class="menu" aria-label="Основное меню"><a href="index.html">Главная</a><a href="house.html">Домик</a><a href="amenities.html">Удобства</a><a href="gallery.html" class="is-act" aria-current="page">Галерея</a><a href="rules.html">Правила</a><a href="location.html">Как добраться</a></nav>
+  <nav class="menu" aria-label="Основное меню"><a href="index.html">Главная</a><a href="house.html">Домик</a><a href="amenities.html">Удобства</a><a href="gallery.html" class="is-act" aria-current="page">Галерея</a><a href="reviews.html">Отзывы</a><a href="rules.html">Правила</a><a href="location.html">Как добраться</a></nav>
   <a class="top__cta" href="booking.html"><span>Оставить заявку</span></a>
   <button class="burger" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="sheet"><i></i><i></i></button>
 </header>
 
 <div class="sheet" id="sheet" hidden>
-  <nav aria-label="Меню"><a href="index.html"><span>01</span>Главная</a><a href="house.html"><span>02</span>Домик</a><a href="amenities.html"><span>03</span>Удобства</a><a href="gallery.html"><span>04</span>Галерея</a><a href="rules.html"><span>05</span>Правила</a><a href="location.html"><span>06</span>Как добраться</a><a href="booking.html" class="sheet__cta">Оставить заявку<svg class="i"><use href="#i-arrow"/></svg></a></nav>
+  <nav aria-label="Меню"><a href="index.html"><span>01</span>Главная</a><a href="house.html"><span>02</span>Домик</a><a href="amenities.html"><span>03</span>Удобства</a><a href="gallery.html"><span>04</span>Галерея</a><a href="reviews.html"><span>05</span>Отзывы</a><a href="rules.html"><span>06</span>Правила</a><a href="location.html"><span>07</span>Как добраться</a><a href="booking.html" class="sheet__cta">Оставить заявку<svg class="i"><use href="#i-arrow"/></svg></a></nav>
   <div class="sheet__foot"><a data-cfg="instagram" href="#">Instagram · @capsula__home</a><span>45 км от Минска · трасса М1</span></div>
 </div>
 
@@ -64,7 +64,7 @@
   <div class="wrap">
     <p class="kick rv"><span>04</span><i></i><span>Галерея</span></p>
     <h1 class="h1 rv">Свет, дерево <em>и сосны</em></h1>
-    <p class="lead rv" style="--d:.1s">Фотографии домика и&nbsp;территории. Скоро здесь появятся настоящие кадры.</p>
+    <p class="lead rv" style="--d:.1s">Дом по-разному красив в&nbsp;каждое время года: лето, осень, зима и&nbsp;весна. Скоро здесь появятся настоящие кадры.</p>
   </div>
 </section>
 
@@ -72,24 +72,25 @@
   <div class="wrap">
     <div class="chips rv" role="group" aria-label="Фильтр галереи">
       <button type="button" class="is-on" data-f="all">Все</button>
-      <button type="button" data-f="out">Снаружи</button>
+      <button type="button" data-f="summer">Лето</button>
+      <button type="button" data-f="autumn">Осень</button>
+      <button type="button" data-f="winter">Зима</button>
+      <button type="button" data-f="spring">Весна</button>
       <button type="button" data-f="in">Внутри</button>
-      <button type="button" data-f="yard">Территория</button>
-      <button type="button" data-f="eve">Вечер</button>
     </div>
     <div class="gal" id="gal">
-      <figure class="ph g g--tall" data-cat="out" data-slot="gal-1"><figcaption>Снаружи</figcaption></figure>
-      <figure class="ph g g--wide" data-cat="eve" data-slot="gal-2"><figcaption>Вечер</figcaption></figure>
-      <figure class="ph g g--sq" data-cat="in" data-slot="gal-3"><figcaption>Внутри</figcaption></figure>
-      <figure class="ph g g--sq" data-cat="yard" data-slot="gal-4"><figcaption>Территория</figcaption></figure>
-      <figure class="ph g g--tall" data-cat="in" data-slot="gal-5"><figcaption>Второй этаж</figcaption></figure>
-      <figure class="ph g g--wide" data-cat="yard" data-slot="gal-6"><figcaption>Лаунж-зона</figcaption></figure>
-      <figure class="ph g g--sq" data-cat="eve" data-slot="gal-7"><figcaption>Огни</figcaption></figure>
-      <figure class="ph g g--tall" data-cat="out" data-slot="gal-8"><figcaption>Терраса</figcaption></figure>
-      <figure class="ph g g--sq" data-cat="in" data-slot="gal-9"><figcaption>Кухня</figcaption></figure>
-      <figure class="ph g g--wide" data-cat="yard" data-slot="gal-10"><figcaption>Купель</figcaption></figure>
-      <figure class="ph g g--sq" data-cat="eve" data-slot="gal-11"><figcaption>Гирлянды</figcaption></figure>
-      <figure class="ph g g--sq" data-cat="out" data-slot="gal-12"><figcaption>Входная группа</figcaption></figure>
+      <figure class="ph g g--tall" data-cat="summer" data-slot="gal-1"><figcaption>Лето</figcaption></figure>
+      <figure class="ph g g--wide" data-cat="summer" data-slot="gal-2"><figcaption>Лето</figcaption></figure>
+      <figure class="ph g g--sq" data-cat="summer" data-slot="gal-3"><figcaption>Лето</figcaption></figure>
+      <figure class="ph g g--sq" data-cat="autumn" data-slot="gal-4"><figcaption>Осень</figcaption></figure>
+      <figure class="ph g g--tall" data-cat="autumn" data-slot="gal-5"><figcaption>Осень</figcaption></figure>
+      <figure class="ph g g--wide" data-cat="autumn" data-slot="gal-6"><figcaption>Осень</figcaption></figure>
+      <figure class="ph g g--sq" data-cat="winter" data-slot="gal-7"><figcaption>Зима</figcaption></figure>
+      <figure class="ph g g--tall" data-cat="winter" data-slot="gal-8"><figcaption>Зима</figcaption></figure>
+      <figure class="ph g g--sq" data-cat="winter" data-slot="gal-9"><figcaption>Зима</figcaption></figure>
+      <figure class="ph g g--wide" data-cat="spring" data-slot="gal-10"><figcaption>Весна</figcaption></figure>
+      <figure class="ph g g--sq" data-cat="in" data-slot="gal-11"><figcaption>Внутри</figcaption></figure>
+      <figure class="ph g g--sq" data-cat="in" data-slot="gal-12"><figcaption>Внутри</figcaption></figure>
     </div>
   </div>
 </section>
@@ -107,7 +108,7 @@
   </div>
   <div class="foot__grid">
     <div><a class="brand brand--lg" href="index.html"><svg class="brand__tri i"><use href="#i-tri"/></svg><span class="brand__w">CAPSULA<em>home</em></span></a><p>Треугольный дом-шалаш с купелью. А-фрейм повышенного комфорта на закрытой территории среди сосен.</p></div>
-    <nav aria-label="Страницы"><a href="index.html">Главная</a><a href="house.html">Домик</a><a href="amenities.html">Удобства</a><a href="gallery.html">Галерея</a><a href="rules.html">Правила</a><a href="location.html">Как добраться</a></nav>
+    <nav aria-label="Страницы"><a href="index.html">Главная</a><a href="house.html">Домик</a><a href="amenities.html">Удобства</a><a href="gallery.html">Галерея</a><a href="reviews.html">Отзывы</a><a href="rules.html">Правила</a><a href="location.html">Как добраться</a></nav>
     <div class="foot__c">
       <a data-cfg="instagram" href="#"><svg class="i"><use href="#i-ig"/></svg>@capsula__home</a>
       <a data-cfg="telegram" href="#" hidden><svg class="i"><use href="#i-tg"/></svg>Telegram</a>

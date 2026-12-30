@@ -22,7 +22,8 @@
       // hero: 'media/hero.mp4',
       // 'home-1': 'media/home-1.jpg',
     },
-    gallery: []              // список файлов для галереи по порядку: ['media/g1.jpg', ...]
+    gallery: [],             // список файлов для галереи по порядку: ['media/g1.jpg', ...]
+    galleryCats: []          // сезон каждого фото по порядку: ['summer','autumn','winter','spring','in', ...]; пусто = как сейчас
   };
 
   var d = document, root = d.documentElement, body = d.body;
@@ -58,6 +59,7 @@
   safe(function () {
     Object.keys(CONFIG.media).forEach(function (k) { mount(k, CONFIG.media[k]); });
     CONFIG.gallery.forEach(function (src, i) { mount('gal-' + (i + 1), src); });
+    CONFIG.galleryCats.forEach(function (c, i) { var g = $('[data-slot="gal-' + (i + 1) + '"]'); if (g && c) g.setAttribute('data-cat', c); });
   });
 
   /* ---------- запуск: появление страницы ---------- */
@@ -442,7 +444,7 @@
       dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       W = window.innerWidth; H = window.innerHeight;
       cv.width = W * dpr; cv.height = H * dpr; ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      var n = Math.round(Math.min(110, W / 11) * quality), nf = Math.round(Math.min(26, W / 50) * quality);
+      var n = Math.round(Math.min(55, W / 24) * quality), nf = Math.round(Math.min(14, W / 90) * quality);
       parts = [];
       for (var i = 0; i < n; i++) parts.push({ t: 0, x: Math.random() * W, y: Math.random() * H, r: .7 + Math.random() * 2.2, v: 14 + Math.random() * 34, s: Math.random() * 6.28, a: .25 + Math.random() * .6 });
       for (var j = 0; j < nf; j++) parts.push({ t: 1, x: Math.random() * W, y: H * .45 + Math.random() * H * .55, r: 2 + Math.random() * 3, s: Math.random() * 6.28, a: .4 + Math.random() * .6, vx: (Math.random() - .5) * 8, vy: (Math.random() - .5) * 6 });
@@ -455,7 +457,7 @@
         if (p.t === 0) {
           p.y += p.v * dt; p.x += Math.sin(t / 1600 + p.s) * 10 * dt;
           if (p.y > H + 6) { p.y = -6; p.x = Math.random() * W; }
-          ctx.globalAlpha = p.a * .7; var s = p.r * 4; ctx.drawImage(snowS, p.x - s / 2, p.y - s / 2, s, s);
+          ctx.globalAlpha = p.a * .85; var s = p.r * 4; ctx.drawImage(snowS, p.x - s / 2, p.y - s / 2, s, s);
         } else {
           p.x += (p.vx + Math.sin(t / 1100 + p.s) * 10) * dt; p.y += (p.vy + Math.cos(t / 1300 + p.s) * 8) * dt;
           if (p.x < -20) p.x = W + 20; if (p.x > W + 20) p.x = -20; if (p.y < H * .3) p.y = H; if (p.y > H + 20) p.y = H * .4;
